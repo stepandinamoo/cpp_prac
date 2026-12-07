@@ -10,15 +10,39 @@ int main() {
     a.set(2, 30);
     a.print();
     std::cout << "a[1] = " << a.get(1) << '\n';
-    try { a.set(5, 1); }   catch (const std::exception& e) { std::cout << "set err: " << e.what() << '\n'; }
-    try { a.set(0, 999); } catch (const std::exception& e) { std::cout << "set err: " << e.what() << '\n'; }
-    try { a.get(99); }     catch (const std::exception& e) { std::cout << "get err: " << e.what() << '\n'; }
+    
+    try { 
+            a.set(5, 1);
+    }   catch (const std::out_of_range& e) {
+            std::cout << "out_of_range: " << e.what() << '\n';
+    }
+    
+    try {
+            a.set(0, 999); 
+    }   catch (const std::invalid_argument& e) {
+            std::cout << "invalid_argument: " << e.what() << '\n'; 
+    }
+    
+    try {
+            a.get(99); 
+    }   catch (const std::out_of_range& e) { 
+            std::cout << "out_of_range: " << e.what() << '\n';
+    }
 
     std::cout << "\nЗадание 2:\n";
     DynamicArray b = a;   
     b.set(0, 100);
     std::cout << "a: "; a.print();
     std::cout << "b: "; b.print();   
+
+    std::cout << "\nЗадание 2 (Демонстрация исключений):\n";
+    try {
+        size_t impossible_size = 1000000000000000000ULL; 
+        int* test_ptr = new int[impossible_size]; 
+        delete[] test_ptr;
+    } catch (const std::bad_alloc& e) {
+        std::cout << "bad_alloc: " << e.what() << '\n';
+    }
 
     std::cout << "\nЗадание 3:\n";
     DynamicArray c(2);
@@ -40,6 +64,6 @@ int main() {
 
     x.subtract(y);
     std::cout << "x.subtract(y): "; x.print(); 
-    // Part 1 implementation    
+
     return 0;
 }
