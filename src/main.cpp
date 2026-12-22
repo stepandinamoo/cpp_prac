@@ -2,6 +2,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <string>
+#include <utility>
 
 int main() {
     std::cout << "Демонстрация с целыми числами\n";
@@ -172,6 +173,61 @@ int main() {
         std::cout << x << ' ';
     }
     std::cout << '\n';
+
+    std::cout << "\nЧасть 5: правило трёх/пяти\n";
+
+    std::cout << "\noperator= (копирование)\n";
+    DynamicArray<int> m1(3);
+    m1.set(0, 1);
+    m1.set(1, 2);
+    m1.set(2, 3);
+    std::cout << "m1 = " << m1 << '\n';
+    DynamicArray<int> m2(2);
+    m2.set(0, 50);
+    m2.set(1, 60);
+    std::cout << "m2 (было) = " << m2 << '\n';
+    m2 = m1;
+    std::cout << "m2 = m1: m2 = " << m2 << '\n';
+
+    std::cout << "\nсамоприсваивание (m1 = m1)\n";
+    DynamicArray<int>& m1_ref = m1;
+    m1 = m1_ref;
+    std::cout << "m1 после m1 = m1: " << m1 << " (данные целы)\n";
+
+    std::cout << "\nmove-конструктор\n";
+    DynamicArray<int> m3(std::move(m1));
+    std::cout << "m3 = std::move(m1): m3 = " << m3 << '\n';
+    std::cout << "m1 после move: размер = " << m1.getSize() << " (должен быть 0)\n";
+
+    std::cout << "\nmove-оператор присваивания\n";
+    DynamicArray<int> m4(2);
+    m4.set(0, 7);
+    m4.set(1, 8);
+    std::cout << "m4 (было) = " << m4 << '\n';
+    m4 = std::move(m3);
+    std::cout << "m4 = std::move(m3): m4 = " << m4 << '\n';
+    std::cout << "m3 после move: размер = " << m3.getSize() << " (должен быть 0)\n";
+
+    std::cout << "\nДо и после move (передача по значению)\n";
+    auto takeByValue = [](DynamicArray<int> x) {
+        std::cout << "  внутри takeByValue: " << x << " (размер " << x.getSize() << ")\n";
+    };
+
+    DynamicArray<int> big(5);
+    big.set(0, 10);
+    big.set(1, 20);
+    big.set(2, 30);
+    big.set(3, 40);
+    big.set(4, 50);
+    std::cout << "big = " << big << '\n';
+
+    std::cout << "Передача БЕЗ std::move (копирование):\n";
+    takeByValue(big);
+    std::cout << "big после копирования: " << big << " (жив, размер " << big.getSize() << ")\n";
+
+    std::cout << "Передача СО std::move (перемещение):\n";
+    takeByValue(std::move(big));
+    std::cout << "big после move: размер = " << big.getSize() << " (стал пустым)\n";
 
     return 0;
 }
