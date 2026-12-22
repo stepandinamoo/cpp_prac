@@ -1,3 +1,6 @@
-*.o
-main
 .DS_Store
+main
+main_asan
+main_asan.dSYM/
+*.dSYM/
+*.o

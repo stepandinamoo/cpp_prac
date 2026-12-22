@@ -5,6 +5,7 @@
 #include <iostream>
 #include <cmath>
 #include <typeinfo>
+#include <utility>
 
 template <typename T>
 class DynamicArray {
@@ -50,6 +51,40 @@ public:
         } else {
             data = nullptr;
         }
+    }
+
+    DynamicArray& operator=(const DynamicArray& other) {
+        if (this == &other) {
+            return *this;
+        }
+        delete[] data;
+        size = other.size;
+        if (size > 0) {
+            data = new T[size];
+            for (int i = 0; i < size; ++i){
+                data[i] = other.data[i];
+            }
+        } else {
+            data = nullptr;
+        }
+        return *this;
+    }
+
+    DynamicArray(DynamicArray&& other) noexcept : data(other.data), size(other.size) {
+        other.data = nullptr;
+        other.size = 0;
+    }
+
+    DynamicArray& operator=(DynamicArray&& other) noexcept {
+        if (this == &other) {
+            return *this;
+        }
+        delete[] data;
+        data = other.data;
+        size = other.size;
+        other.data = nullptr;
+        other.size = 0;
+        return *this;
     }
 
     int getSize() const {
@@ -138,7 +173,9 @@ public:
               return false;
         }
         for (int i = 0; i < size; ++i) {
-            if (data[i] != other.data[i]) return false;
+            if (data[i] != other.data[i]){
+                return false;
+            }
         }
         return true;
     }

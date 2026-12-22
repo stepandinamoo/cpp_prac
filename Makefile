@@ -13,7 +13,11 @@ $(TARGET): $(OBJS)
 %.o: %.cpp
 	$(CXX) $(CXXFLAGS) $(INCLUDES) -c $< -o $@
 
-clean:
-	rm -f $(OBJS) $(TARGET)
+asan:
+	$(CXX) $(CXXFLAGS) -fsanitize=address -g $(INCLUDES) $(SRCS) -o main_asan
+	./main_asan
 
-.PHONY: all clean
+clean:
+	rm -f $(OBJS) $(TARGET) main_asan
+
+.PHONY: all clean asan
